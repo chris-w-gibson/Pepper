@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper - Spice Up Your Dating Life</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            height: 100vh;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .logo {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: white;
+            color: #ff6b6b;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ff6b6b;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            background: white;
+        }
+
+        .login-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Profile Setup */
+        .profile-setup {
+            padding: 2rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 0.5rem;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #eee;
+            transition: background 0.3s;
+        }
+
+        .step-dot.active {
+            background: #ff6b6b;
+        }
+
+        .profile-photo-upload {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            cursor: pointer;
+            border: 3px dashed #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .profile-photo-upload:hover {
+            border-color: #ff6b6b;
+        }
+
+        .profile-photo-upload span {
+            font-size: 3rem;
+            color: #ccc;
+        }
+
+        /* Main App */
+        .main-screen {
+            background: #f5f5f5;
+        }
+
+        .tab-bar {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem 0;
+            border-top: 1px solid #eee;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #ff6b6b;
+        }
+
+        /* Swipe Cards */
+        .swipe-container {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 600px;
+        }
+
+        .swipe-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            cursor: grab;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .swipe-card.dragging {
+            transition: none;
+        }
+
+        .swipe-card .photo {
+            width: 100%;
+            height: 70%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .swipe-card .info {
+            padding: 1.5rem;
+            height: 30%;
+        }
+
+        .swipe-card .name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .swipe-card .bio {
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .action-buttons {
+            position: absolute;
+            bottom: 100px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .action-btn.dislike {
+            background: white;
+            color: #ff4458;
+            border: 2px solid #ff4458;
+        }
+
+        .action-btn.like {
+            background: #1ec71e;
+            color: white;
+        }
+
+        .action-btn.superlike {
+            background: #2196f3;
+            color: white;
+        }
+
+        /* Matches Screen */
+        .matches-grid {
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            overflow-y: auto;
+            flex: 1;
+            padding-bottom: 80px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .match-card:hover {
+            transform: scale(1.05);
+        }
+
+        .match-card .photo {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .match-card .name {
+            padding: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Messages Screen */
+        .messages-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .message-item:hover {
+            background: #f9f9f9;
+        }
+
+        .message-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-right: 1rem;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .message-preview {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .message-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Chat Screen */
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .chat-input {
+            background: white;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            margin-bottom: 0.5rem;
+            word-wrap: break-word;
+        }
+
+        .message-bubble.sent {
+            background: #ff6b6b;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message-bubble.received {
+            background: #e9e9e9;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Welcome Screen -->
+        <div class="screen welcome-screen active" id="welcomeScreen">
+            <div class="logo">🌶️</div>
+            <h1 class="app-title">Pepper</h1>
+            <p class="tagline">Spice up your dating life</p>
+            <button class="btn" onclick="showScreen('loginScreen')">Get Started</button>
+            <button class="btn btn-secondary" onclick="showScreen('loginScreen')">I have an account</button>
+        </div>
+
+        <!-- Login Screen -->
+        <div class="screen login-screen" id="loginScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('welcomeScreen')">←</button>
+                <h2 class="header-title">Sign In</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            <div class="login-content">
+                <h2 style="margin-bottom: 2rem;">Welcome back!</h2>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="your@email.com" id="emailInput">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" id="passwordInput">
+                </div>
+                <button class="btn-primary" onclick="login()">Sign In</button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Don't have an account? <a href="#" onclick="showScreen('profileSetupScreen')" style="color: #ff6b6b;">Sign up</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Profile Setup Screen -->
+        <div class="screen" id="profileSetupScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('loginScreen')">←</button>
+                <h2 class="header-title">Create Profile</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            <div class="profile-setup">
+                <div class="step-indicator">
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+                <div class="profile-photo-upload" onclick="alert('Photo upload would open here')">
+                    <span>📷</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-input" placeholder="Your name" id="nameInput">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-input" placeholder="Your age" id="ageInput">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-input" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button class="btn-primary" onclick="completeProfile()">Complete Profile</button>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div class="screen main-screen" id="mainScreen">
+            <div class="header">
+                <span class="logo" style="font-size: 2rem;">🌶️</span>
+                <h2 class="header-title">Pepper</h2>
+                <button class="nav-btn" onclick="showScreen('profileScreen')">👤</button>
+            </div>
+            
+            <div class="swipe-container" id="swipeContainer">
+                <div class="card-stack" id="cardStack"></div>
+                <div class="action-buttons">
+                    <button class="action-btn dislike" onclick="swipeCard('left')">❌</button>
+                    <button class="action-btn superlike" onclick="swipeCard('up')">⭐</button>
+                    <button class="action-btn like" onclick="swipeCard('right')">❤️</button>
+                </div>
+            </div>
+
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="showTab('swipe')">🔥</button>
+                <button class="tab-btn" onclick="showTab('matches')">💬</button>
+                <button class="tab-btn" onclick="showTab('messages')">✉️</button>
+                <button class="tab-btn" onclick="showTab('profile')">👤</button>
+            </div>
+        </div>
+
+        <!-- Matches Screen -->
+        <div class="screen" id="matchesScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">←</button>
+                <h2 class="header-title">Matches</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            <div class="matches-grid" id="matchesGrid"></div>
+            <div class="tab-bar">
+                <button class="tab-btn" onclick="showScreen('mainScreen')">🔥</button>
+                <button class="tab-btn active">💬</button>
+                <button class="tab-btn" onclick="showScreen('messagesScreen')">✉️</button>
+                <button class="tab-btn" onclick="showScreen('profileScreen')">👤</button>
+            </div>
+        </div>
+
+        <!-- Messages Screen -->
+        <div class="screen" id="messagesScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">←</button>
+                <h2 class="header-title">Messages</h2>
+                <div style="width: 40px;"></div>
+            </div>
+            <div class="messages-list" id="messagesList"></div>
+            <div class="tab-bar">
+                <button class="tab-btn" onclick="showScreen('mainScreen')">🔥</button>
+                <button class="tab-btn" onclick="showScreen('matchesScreen')">💬</button>
+                <button class="tab-btn active">✉️</button>
+                <button class="tab-btn" onclick="showScreen('profileScreen')">👤</button>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div class="screen" id="chatScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('messagesScreen')">←</button>
+                <h2 class="header-title" id="chatTitle">Chat</h2>
+                <button class="nav-btn">📞</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type a message..." id="chatInput">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div class="screen" id="profileScreen">
+            <div class="header">
+                <button class="nav-btn" onclick="showScreen('mainScreen')">←</button>
+                <h2 class="header-title">Profile</h2>
+                <button class="nav-btn" onclick="alert('Settings')">⚙️</button>
+            </div>
+            <div class="profile-setup">
+                <div class="profile-photo-upload">
+                    <span>👤</span>
+                </div>
+                <h2 style="text-align: center; margin-bottom: 2rem;">Demo User</h2>
+                <button class="btn-primary" onclick="showScreen('welcomeScreen')">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data
+        const profiles = [
+            { id: 1, name: 'Alex', age: 25, bio: 'Love hiking and coffee ☕', photo: 'https://i.pravatar.cc/400?img=1' },
+            { id: 2, name: 'Sam', age: 28, bio: 'Foodie 🍕 Travel enthusiast ✈️', photo: 'https://i.pravatar.cc/400?img=2' },
+            { id: 3, name: 'Jordan', age: 26, bio: 'Yoga instructor 🧘 Dog parent 🐕', photo: 'https://i.pravatar.cc/400?img=3' },
+            { id: 4, name: 'Casey', age: 24, bio: 'Artist 🎨 Music lover 🎵', photo: 'https://i.pravatar.cc/400?img=4' },
+            { id: 5, name: 'Morgan', age: 29, bio: 'Tech geek 💻 Board games 🎲', photo: 'https://i.pravatar.cc/400?img=5' },
+        ];
+
+        const matches = [
+            { id: 1, name: 'Alex', photo: 'https://i.pravatar.cc/400?img=1', lastMessage: 'Hey! How are you?', time: '2m ago' },
+            { id: 2, name: 'Sam', photo: 'https://i.pravatar.cc/400?img=2', lastMessage: 'That sounds fun!', time: '1h ago' },
+        ];
+
+        let currentProfileIndex = 0;
+        let currentScreen = 'welcomeScreen';
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            currentScreen = screenId;
+
+            // Initialize screens
+            if (screenId === 'mainScreen') {
+                initializeSwipeCards();
+            } else if (screenId === 'matchesScreen') {
+                displayMatches();
+            } else if (screenId === 'messagesScreen') {
+                displayMessages();
+            }
+        }
+
+        function login() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+            
+            if (email && password) {
+                showScreen('mainScreen');
+            } else {
+                alert('Please enter email and password');
+            }
+        }
+
+        function completeProfile() {
+            const name = document.getElementById('nameInput').value;
+            const age = document.getElementById('ageInput').value;
+            
+            if (name && age) {
+                showScreen('mainScreen');
+            } else {
+                alert('Please complete all fields');
+            }
+        }
+
+        function initializeSwipeCards() {
+            const cardStack = document.getElementById('cardStack');
+            cardStack.innerHTML = '';
+            
+            // Create 3 cards
+            for (let i = 0; i < Math.min(3, profiles.length - currentProfileIndex); i++) {
+                const profile = profiles[currentProfileIndex + i];
+                const card = createCard(profile, i);
+                cardStack.appendChild(card);
+            }
+            
+            // Make the top card draggable
+            if (cardStack.firstChild) {
+                makeDraggable(cardStack.firstChild);
+            }
+        }
+
+        function createCard(profile, index) {
+            const card = document.createElement('div');
+            card.className = 'swipe-card';
+            card.style.zIndex = 3 - index;
+            card.style.transform = `scale(${1 - index * 0.05}) translateY(${index * 10}px)`;
+            card.innerHTML = `
+                <div class="photo" style="background-image: url('${profile.photo}')"></div>
+                <div class="info">
+                    <div class="name">${profile.name}, ${profile.age}</div>
+                    <div class="bio">${profile.bio}</div>
+                </div>
+            `;
+            return card;
+        }
+
+        function makeDraggable(card) {
+            let startX = 0;
+            let startY = 0;
+            let currentX = 0;
+            let currentY = 0;
+            let isDragging = false;
+
+            card.addEventListener('mousedown', handleStart);
+            card.addEventListener('touchstart', handleStart);
+
+            function handleStart(e) {
+                isDragging = true;
+                card.classList.add('dragging');
+                startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                startY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+                
+                document.addEventListener('mousemove', handleMove);
+                document.addEventListener('touchmove', handleMove);
+                document.addEventListener('mouseup', handleEnd);
+                document.addEventListener('touchend', handleEnd);
+            }
+
+            function handleMove(e) {
+                if (!isDragging) return;
+                
+                currentX = (e.type.includes('mouse') ? e.clientX : e.touches[0].clientX) - startX;
+                currentY = (e.type.includes('mouse') ? e.clientY : e.touches[0].clientY) - startY;
+                
+                const rotation = currentX / 10;
+                card.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rotation}deg)`;
+                card.style.opacity = 1 - Math.abs(currentX) / 300;
+            }
+
+            function handleEnd() {
+                isDragging = false;
+                card.classList.remove('dragging');
+                
+                document.removeEventListener('mousemove', handleMove);
+                document.removeEventListener('touchmove', handleMove);
+                document.removeEventListener('mouseup', handleEnd);
+                document.removeEventListener('touchend', handleEnd);
+                
+                // Determine swipe direction
+                if (Math.abs(currentX) > 100) {
+                    if (currentX > 0) {
+                        swipeCard('right');
+                    } else {
+                        swipeCard('left');
+                    }
+                } else {
+                    // Snap back
+                    card.style.transform = '';
+                    card.style.opacity = '';
+                }
+            }
+        }
+
+        function swipeCard(direction) {
+            const card = document.querySelector('.swipe-card');
+            if (!card) return;
+            
+            let transform = '';
+            if (direction === 'left') {
+                transform = 'translateX(-150%) rotate(-30deg)';
+            } else if (direction === 'right') {
+                transform = 'translateX(150%) rotate(30deg)';
+                // Add to matches
+                const profile = profiles[currentProfileIndex];
+                matches.push({
+                    id: profile.id,
+                    name: profile.name,
+                    photo: profile.photo,
+                    lastMessage: 'You matched!',
+                    time: 'Just now'
+                });
+            } else if (direction === 'up') {
+                transform = 'translateY(-150%) rotate(10deg)';
+            }
+            
+            card.style.transform = transform;
+            card.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentProfileIndex++;
+                if (currentProfileIndex < profiles.length) {
+                    initializeSwipeCards();
+                } else {
+                    document.getElementById('cardStack').innerHTML = '<p style="text-align: center; color: #999;">No more profiles!</p>';
+                }
+            }, 300);
+        }
+
+        function showTab(tab) {
+            if (tab === 'matches') {
+                showScreen('matchesScreen');
+            } else if (tab === 'messages') {
+                showScreen('messagesScreen');
+            } else if (tab === 'profile') {
+                showScreen('profileScreen');
+            }
+        }
+
+        function displayMatches() {
+            const grid = document.getElementById('matchesGrid');
+            grid.innerHTML = matches.map(match => `
+                <div class="match-card" onclick="openChat('${match.name}')">
+                    <div class="photo" style="background-image: url('${match.photo}')"></div>
+                    <div class="name">${match.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function displayMessages() {
+            const list = document.getElementById('messagesList');
+            list.innerHTML = matches.map(match => `
+                <div class="message-item" onclick="openChat('${match.name}')">
+                    <div class="message-avatar" style="background-image: url('${match.photo}')"></div>
+                    <div class="message-content">
+                        <div class="message-name">${match.name}</div>
+                        <div class="message-preview">${match.lastMessage}</div>
+                    </div>
+                    <div class="message-time">${match.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function openChat(name) {
+            document.getElementById('chatTitle').textContent = name;
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="message-bubble received">Hey! How are you doing?</div>
+                <div class="message-bubble sent">I'm great! How about you?</div>
+                <div class="message-bubble received">Pretty good! Want to grab coffee sometime?</div>
+            `;
+            showScreen('chatScreen');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                const messagesDiv = document.getElementById('chatMessages');
+                messagesDiv.innerHTML += `<div class="message-bubble sent">${message}</div>`;
+                input.value = '';
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                
+                // Simulate response
+                setTimeout(() => {
+                    messagesDiv.innerHTML += `<div class="message-bubble received">That sounds interesting!</div>`;
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Initialize
+        window.onload = () => {
+            // Prevent zooming on mobile
+            document.addEventListener('touchmove', function(e) {
+                if (e.scale !== 1) e.preventDefault();
+            }, { passive: false });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+COPY packages/api/package*.json ./packages/api/
+COPY packages/shared/package*.json ./packages/shared/
+COPY packages/api-types/package*.json ./packages/api-types/
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Build shared packages
+RUN npm run build -w @pepper/shared
+RUN npm run build -w @pepper/api-types
+
+# Expose port
+EXPOSE 3000
+
+# Start the API
+CMD ["npm", "run", "start", "-w", "@pepper/api"]

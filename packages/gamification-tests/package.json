@@ -1,0 +1,24 @@
+{
+  "name": "@pepper/gamification-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest",
+    "test:badges": "vitest run tests/badge-system.test.ts",
+    "test:streaks": "vitest run tests/streak-tracking.test.ts",
+    "test:personas": "vitest run tests/persona-evolution.test.ts",
+    "test:leaderboards": "vitest run tests/leaderboards.test.ts",
+    "test:achievements": "vitest run tests/achievements.test.ts",
+    "test:social-features": "vitest run tests/social-gamification.test.ts",
+    "simulate:user-journey": "node scripts/simulate-user-journey.js",
+    "analyze:engagement": "node scripts/analyze-engagement.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "date-fns": "^3.2.0"
+  },
+  "devDependencies": {
+    "vitest": "^1.2.2",
+    "@types/node": "^20.10.0"
+  }
+}

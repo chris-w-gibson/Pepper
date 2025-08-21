@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Dating App - Terminal Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        #terminal {
+            width: 800px;
+            height: 600px;
+            background-color: #0C0C0C;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+        
+        .line {
+            white-space: pre-wrap;
+            margin: 2px 0;
+        }
+        
+        .yellow { color: #FFD700; }
+        .red { color: #FF6B6B; }
+        .green { color: #32CD32; }
+        .blue { color: #4169E1; }
+        .cyan { color: #00CED1; }
+        .magenta { color: #DA70D6; }
+        .gray { color: #808080; }
+        .white { color: #FFFFFF; }
+        .bold { font-weight: bold; }
+        
+        #input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        #prompt {
+            color: #32CD32;
+            margin-right: 5px;
+        }
+        
+        #user-input {
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            flex: 1;
+        }
+        
+        .header-box {
+            border: 1px solid #FFD700;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-card {
+            border: 1px solid #FFFFFF;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 5px 15px;
+            margin: 5px;
+            border: 1px solid;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .button.green { border-color: #32CD32; color: #32CD32; }
+        .button.yellow { border-color: #FFD700; color: #FFD700; }
+        
+        .pepper-balance {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="pepper-balance">🌶️ <span id="pepper-count">25</span> peppers</div>
+    
+    <div id="terminal">
+        <div id="output"></div>
+        <div id="input-line">
+            <span id="prompt">Choose option: </span>
+            <input type="text" id="user-input" autofocus>
+        </div>
+    </div>
+
+    <script>
+        const output = document.getElementById('output');
+        const userInput = document.getElementById('user-input');
+        const pepperCount = document.getElementById('pepper-count');
+        
+        let currentScreen = 'welcome';
+        let pepperBalance = 25;
+        let following = [];
+        
+        const screens = {
+            welcome: {
+                display: () => {
+                    clearScreen();
+                    addLine('<div class="cyan">┌─────────────────────────────────────────────────────────────────┐</div>');
+                    addLine('<div class="cyan">│ <span class="bold white">👋 Welcome to Pepper!</span></div>');
+                    addLine('<div class="cyan">│</div>');
+                    addLine('<div class="cyan">│ Your dating journey starts here. Earn peppers,</div>');
+                    addLine('<div class="cyan">│ build streaks, and make meaningful connections!</div>');
+                    addLine('<div class="cyan">└─────────────────────────────────────────────────────────────────┘</div>');
+                    addLine('');
+                    addLine('<div class="gray">Press Enter to continue...</div>');
+                },
+                handleInput: (input) => {
+                    currentScreen = 'mainMenu';
+                    screens[currentScreen].display();
+                }
+            },
+            
+            mainMenu: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="bold white">Main Menu</div>');
+                    addLine('');
+                    addLine('<div class="blue">1)</div> 🧭  Discovery Feed <span class="red">(3 new)</span>');
+                    addLine('<div class="blue">2)</div> 💬  Dates Inbox');
+                    addLine('<div class="blue">3)</div> 🏊  Dating Pool');
+                    addLine('<div class="blue">4)</div> 👤  My Profile');
+                    addLine('<div class="blue">5)</div> 🌶️  Pepper Store');
+                    addLine('<div class="gray">6)</div> Exit');
+                    addLine('');
+                },
+                handleInput: (input) => {
+                    switch(input) {
+                        case '1':
+                            currentScreen = 'discovery';
+                            screens[currentScreen].display();
+                            break;
+                        case '2':
+                            currentScreen = 'dates';
+                            screens[currentScreen].display();
+                            break;
+                        case '3':
+                            currentScreen = 'pool';
+                            screens[currentScreen].display();
+                            break;
+                        case '4':
+                            currentScreen = 'profile';
+                            screens[currentScreen].display();
+                            break;
+                        case '5':
+                            currentScreen = 'store';
+                            screens[currentScreen].display();
+                            break;
+                        case '6':
+                            addLine('<div class="yellow bold">Thanks for using Pepper! 🌶️</div>');
+                            userInput.disabled = true;
+                            break;
+                        default:
+                            addLine('<div class="red">Invalid option. Please try again.</div>');
+                    }
+                }
+            },
+            
+            discovery: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="blue bold">🧭 DISCOVERY FEED</div>');
+                    addLine('');
+                    addLine('<div class="profile-card">');
+                    addLine('<div class="bold white">Sam, 28</div> 🌊 Easy Breezy');
+                    addLine('<div class="gray">Beach lover, coffee addict</div>');
+                    addLine('<div class="yellow">🏆 3 badges</div>');
+                    addLine('</div>');
+                    addLine('');
+                    addLine('<div class="green">1) 💚 Enter Pool (Follow)</div>');
+                    addLine('<div class="yellow">2) 🌶️  Spice Up (1 pepper)</div>');
+                    addLine('<div class="gray">3) Skip →</div>');
+                    addLine('<div class="gray">4) Back to menu</div>');
+                },
+                handleInput: (input) => {
+                    switch(input) {
+                        case '1':
+                            following.push('Sam');
+                            addLine('<div class="green">✓ Added Sam to your dating pool!</div>');
+                            setTimeout(() => {
+                                currentScreen = 'mainMenu';
+                                screens[currentScreen].display();
+                            }, 2000);
+                            break;
+                        case '2':
+                            currentScreen = 'spiceMessage';
+                            screens[currentScreen].display();
+                            break;
+                        case '3':
+                            addLine('<div class="gray">Skipping...</div>');
+                            setTimeout(() => {
+                                currentScreen = 'mainMenu';
+                                screens[currentScreen].display();
+                            }, 1000);
+                            break;
+                        case '4':
+                            currentScreen = 'mainMenu';
+                            screens[currentScreen].display();
+                            break;
+                    }
+                }
+            },
+            
+            spiceMessage: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="yellow bold">🌶️  SPICE MESSAGE</div>');
+                    addLine('');
+                    if (pepperBalance < 1) {
+                        addLine('<div class="red">❌ Not enough peppers! You need at least 1 pepper.</div>');
+                        addLine('');
+                        addLine('<div class="gray">Press Enter to go back...</div>');
+                    } else {
+                        addLine('Write a spicy message to Sam (max 140 chars):');
+                        addLine('');
+                    }
+                },
+                handleInput: (input) => {
+                    if (pepperBalance < 1) {
+                        currentScreen = 'discovery';
+                        screens[currentScreen].display();
+                        return;
+                    }
+                    
+                    if (input.length > 140) {
+                        addLine('<div class="red">Message too long! Please keep it under 140 characters.</div>');
+                    } else if (input.trim()) {
+                        pepperBalance--;
+                        updatePepperDisplay();
+                        addLine('<div class="green">🌶️  Spice message sent!</div>');
+                        addLine('<div class="gray">If Sam doesn\'t respond in 72 hours, you\'ll get your pepper back.</div>');
+                        setTimeout(() => {
+                            currentScreen = 'mainMenu';
+                            screens[currentScreen].display();
+                        }, 3000);
+                    }
+                }
+            },
+            
+            dates: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="red bold">💬 DATES INBOX</div>');
+                    addLine('');
+                    addLine('┌─────┬────────────┬────────┬────────────────────────┬────────┐');
+                    addLine('│ <span class="green">●</span>   │ <span class="bold">Morgan</span>     │ <span class="red">🔥 14</span>  │ Haha that\'s hilarious! │ 2m     │');
+                    addLine('├─────┼────────────┼────────┼────────────────────────┼────────┤');
+                    addLine('│ <span class="green">●</span>   │ <span class="bold">Blake</span>      │ <span class="red">🔥 7</span>   │ Want to grab coffee?   │ 1h     │');
+                    addLine('├─────┼────────────┼────────┼────────────────────────┼────────┤');
+                    addLine('│     │ <span class="gray">Avery</span>      │ <span class="red">🔥 3</span>   │ <span class="gray">You: Sounds good!</span>     │ <span class="gray">3h</span>     │');
+                    addLine('└─────┴────────────┴────────┴────────────────────────┴────────┘');
+                    addLine('');
+                    addLine('<div class="gray">Press Enter to go back...</div>');
+                },
+                handleInput: (input) => {
+                    currentScreen = 'mainMenu';
+                    screens[currentScreen].display();
+                }
+            },
+            
+            pool: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="green bold">🏊 DATING POOL</div>');
+                    addLine('');
+                    if (following.length === 0) {
+                        addLine('<div class="gray">Your dating pool is empty!</div>');
+                        addLine('<div class="gray">Follow people in Discovery to see their posts here.</div>');
+                    } else {
+                        addLine('<div class="profile-card">');
+                        addLine('<div class="bold white">Sam</div> 🌊');
+                        addLine('Just discovered this amazing coffee shop! ☕');
+                        addLine('');
+                        addLine('<span class="red">❤️  24</span>  <span class="blue">💬 7</span>');
+                        addLine('</div>');
+                    }
+                    addLine('');
+                    addLine('<div class="gray">Press Enter to go back...</div>');
+                },
+                handleInput: (input) => {
+                    currentScreen = 'mainMenu';
+                    screens[currentScreen].display();
+                }
+            },
+            
+            profile: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="magenta bold">👤 MY PROFILE</div>');
+                    addLine('');
+                    addLine('<div class="bold">✨ Spark Journey</div>');
+                    addLine('┌─────────────────────────────────────────────────────────────────┐');
+                    addLine('│ Current Persona: 🎢 Thrill Chaser                              │');
+                    addLine('│ Spark Score: 85/100                                             │');
+                    addLine('│ Dating Since: 30 days ago                                       │');
+                    addLine('└─────────────────────────────────────────────────────────────────┘');
+                    addLine('');
+                    addLine('<div class="bold">🏆 My Badges</div>');
+                    addLine('  💘 <span class="yellow">First Date</span> - Bronze');
+                    addLine('  ⚡ <span class="white">Quick Responder</span> - Silver');
+                    addLine('  💬 <span class="yellow">Conversation Starter</span> - Gold');
+                    addLine('');
+                    addLine('<div class="gray">Press Enter to go back...</div>');
+                },
+                handleInput: (input) => {
+                    currentScreen = 'mainMenu';
+                    screens[currentScreen].display();
+                }
+            },
+            
+            store: {
+                display: () => {
+                    showHeader();
+                    addLine('<div class="yellow bold">🌶️  PEPPER STORE</div>');
+                    addLine('');
+                    addLine(`Current Balance: <span class="yellow">${pepperBalance} peppers</span>`);
+                    addLine('');
+                    addLine('┌────────────────┬──────────┬─────────┐');
+                    addLine('│ Starter Pack   │ 🌶️  10    │ <span class="green">$2.99</span>  │');
+                    addLine('│ Spicy Bundle   │ 🌶️  50    │ <span class="green">$9.99</span>  │');
+                    addLine('│ Fire Sale      │ 🌶️  100   │ <span class="green">$16.99</span> │');
+                    addLine('│ Inferno Pack   │ 🌶️  500   │ <span class="green">$69.99</span> │');
+                    addLine('└────────────────┴──────────┴─────────┘');
+                    addLine('');
+                    addLine('<div class="gray">💡 Tip: Complete daily tasks to earn free peppers!</div>');
+                    addLine('');
+                    addLine('<div class="gray">Press Enter to go back...</div>');
+                },
+                handleInput: (input) => {
+                    currentScreen = 'mainMenu';
+                    screens[currentScreen].display();
+                }
+            }
+        };
+        
+        function clearScreen() {
+            output.innerHTML = '';
+        }
+        
+        function addLine(html) {
+            const line = document.createElement('div');
+            line.className = 'line';
+            line.innerHTML = html;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function showHeader() {
+            clearScreen();
+            addLine('<div class="yellow bold">┌─────────────────────────────────────────────────────────────────┐</div>');
+            addLine('<div class="yellow bold">│      🌶️   P E P P E R   D A T I N G   A P P   🌶️              │</div>');
+            addLine('<div class="yellow bold">└─────────────────────────────────────────────────────────────────┘</div>');
+            addLine(`<div class="white">  🌶️  ${pepperBalance} peppers  |  🔥 7 day streak  |  ✨ Spark Score: 85</div>`);
+            addLine('<div class="gray">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>');
+            addLine('');
+        }
+        
+        function updatePepperDisplay() {
+            pepperCount.textContent = pepperBalance;
+        }
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const input = userInput.value.trim();
+                userInput.value = '';
+                
+                if (screens[currentScreen] && screens[currentScreen].handleInput) {
+                    screens[currentScreen].handleInput(input);
+                }
+            }
+        });
+        
+        // Start the app
+        screens.welcome.display();
+    </script>
+</body>
+</html>

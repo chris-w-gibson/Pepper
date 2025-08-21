@@ -1,0 +1,22 @@
+{
+  "name": "@pepper/load-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "k6 run scenarios/smoke-test.js",
+    "test:smoke": "k6 run scenarios/smoke-test.js",
+    "test:load": "k6 run scenarios/load-test.js",
+    "test:stress": "k6 run scenarios/stress-test.js",
+    "test:dating-flow": "k6 run scenarios/dating-flow.js",
+    "test:messaging": "k6 run scenarios/messaging-load.js",
+    "test:pepper-economy": "k6 run scenarios/pepper-economy.js",
+    "test:discovery": "k6 run scenarios/discovery-load.js",
+    "test:spike": "k6 run scenarios/spike-test.js",
+    "test:soak": "k6 run scenarios/soak-test.js",
+    "test:all": "npm run test:smoke && npm run test:load && npm run test:stress",
+    "report": "node scripts/generate-report.js"
+  },
+  "devDependencies": {
+    "k6": "^0.47.0"
+  }
+}

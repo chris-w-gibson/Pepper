@@ -1,0 +1,128 @@
+{
+  "session_start": "2025-07-29T17:05:02.583101",
+  "session_end": "2025-07-29T17:05:45.583049",
+  "total_actions": 14,
+  "actions": [
+    {
+      "timestamp": "2025-07-29T17:05:02.583101",
+      "user": "newuser@test.com",
+      "action": "login",
+      "details": {
+        "account": "newuser@test.com"
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:03.583294",
+      "user": "newuser@test.com",
+      "action": "profile_setup",
+      "details": {
+        "name": "Alex",
+        "age": 28,
+        "bio": "New to Pepper and excited to meet new people!",
+        "photos": 3
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:07.083654",
+      "user": "newuser@test.com",
+      "action": "persona_quiz_completed",
+      "details": {
+        "persona": "thrill_chaser"
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:09.584161",
+      "user": "newuser@test.com",
+      "action": "coaching_viewed",
+      "details": {
+        "tips_shown": 3
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:11.086109",
+      "user": "newuser@test.com",
+      "action": "discovery_browsed",
+      "details": {
+        "profiles_viewed": 3
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:12.086295",
+      "user": "newuser@test.com",
+      "action": "user_followed",
+      "details": {
+        "user": "Jennifer"
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:20.086944",
+      "user": "active@test.com",
+      "action": "login",
+      "details": {
+        "account": "active@test.com"
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:21.087151",
+      "user": "active@test.com",
+      "action": "inbox_checked",
+      "details": {
+        "active_chats": 3
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:23.587476",
+      "user": "active@test.com",
+      "action": "message_sent",
+      "details": {
+        "recipient": "Morgan",
+        "streak_maintained": true
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:29.081191",
+      "user": "active@test.com",
+      "action": "discovery_session",
+      "details": {
+        "profiles_viewed": 5,
+        "followed": 2
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:30.081309",
+      "user": "active@test.com",
+      "action": "spice_sent",
+      "details": {
+        "recipient": "Sam",
+        "pepper_spent": 1
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:37.081740",
+      "user": "active@test.com",
+      "action": "balance_checked",
+      "details": {
+        "amount": 2
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:39.082060",
+      "user": "active@test.com",
+      "action": "insufficient_peppers",
+      "details": {
+        "required": 3,
+        "available": 2
+      }
+    },
+    {
+      "timestamp": "2025-07-29T17:05:42.582372",
+      "user": "active@test.com",
+      "action": "pepper_purchased",
+      "details": {
+        "package": "starter",
+        "amount": 10,
+        "cost": 2.99
+      }
+    }
+  ]
+}

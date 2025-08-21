@@ -1,0 +1,394 @@
+{
+  "version": "2.0.0",
+  "name": "Spark Identity Adaptive Quiz",
+  "description": "Enhanced personality assessment with adaptive questioning",
+  "min_questions": 7,
+  "max_questions": 10,
+  "persona_types": {
+    "thrill_chaser": {
+      "name": "Thrill Chaser",
+      "emoji": "🎢",
+      "tagline": "Life's too short for boring dates",
+      "color": "#FF6B6B"
+    },
+    "focus_flame": {
+      "name": "Focus Flame",
+      "emoji": "🎯",
+      "tagline": "Clear intentions, authentic connections",
+      "color": "#4ECDC4"
+    },
+    "spark_connector": {
+      "name": "Spark Connector",
+      "emoji": "🔥",
+      "tagline": "Meeting new energy, living in the moment",
+      "color": "#FFE66D"
+    },
+    "easy_breezy": {
+      "name": "Easy Breezy",
+      "emoji": "🌊",
+      "tagline": "Go with the flow, see what happens",
+      "color": "#95E1D3"
+    },
+    "steady_anchor": {
+      "name": "Steady Anchor",
+      "emoji": "🧱",
+      "tagline": "Building something real, one date at a time",
+      "color": "#B983FF"
+    },
+    "plan_flare": {
+      "name": "Plan Flare",
+      "emoji": "📍",
+      "tagline": "Organized fun with room for surprises",
+      "color": "#FFA502"
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Your ideal Saturday night?",
+      "type": "single_choice",
+      "is_starter": true,
+      "options": [
+        {
+          "id": "q1_a",
+          "text": "🔸 Live music event",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q1_b",
+          "text": "🔹 Game night with someone I know",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q1_c",
+          "text": "🟣 Drinks with someone new",
+          "scores": { "spark_connector": 2 }
+        },
+        {
+          "id": "q1_d",
+          "text": "🔵 Dinner & values convo",
+          "scores": { "focus_flame": 1, "steady_anchor": 1 }
+        },
+        {
+          "id": "q1_e",
+          "text": "🟢 Stay in with someone solid",
+          "scores": { "steady_anchor": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How many first dates is \"too many\" in a month?",
+      "type": "single_choice",
+      "is_starter": true,
+      "options": [
+        {
+          "id": "q2_a",
+          "text": "0-1",
+          "scores": { "steady_anchor": 2, "focus_flame": 1 }
+        },
+        {
+          "id": "q2_b",
+          "text": "2-3",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q2_c",
+          "text": "4-6",
+          "scores": { "thrill_chaser": 1, "spark_connector": 1 }
+        },
+        {
+          "id": "q2_d",
+          "text": "7+",
+          "scores": { "spark_connector": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "Biggest green flag?",
+      "type": "single_choice",
+      "adaptive_conditions": {
+        "show_if": {
+          "persona_tendency": ["focus_flame", "steady_anchor"]
+        }
+      },
+      "options": [
+        {
+          "id": "q3_a",
+          "text": "Respectful texts",
+          "scores": { "focus_flame": 2, "steady_anchor": 1 }
+        },
+        {
+          "id": "q3_b",
+          "text": "Surprises/adventures",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q3_c",
+          "text": "Consistent follow-up",
+          "scores": { "steady_anchor": 2 }
+        },
+        {
+          "id": "q3_d",
+          "text": "Openness to anything",
+          "scores": { "easy_breezy": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "What's your texting style?",
+      "type": "single_choice",
+      "options": [
+        {
+          "id": "q4_a",
+          "text": "Back-and-forth all day",
+          "scores": { "spark_connector": 2 }
+        },
+        {
+          "id": "q4_b",
+          "text": "Deep but not constant",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q4_c",
+          "text": "Memes + randomness",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q4_d",
+          "text": "Slow & steady",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q4_e",
+          "text": "Plan-focused",
+          "scores": { "steady_anchor": 1, "plan_flare": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "What's a good first date?",
+      "type": "single_choice",
+      "options": [
+        {
+          "id": "q5_a",
+          "text": "Axe throwing or arcade",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q5_b",
+          "text": "Long walk & talk",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q5_c",
+          "text": "Spontaneous drinks",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q5_d",
+          "text": "Brunch & schedule next one",
+          "scores": { "steady_anchor": 2, "plan_flare": 1 }
+        },
+        {
+          "id": "q5_e",
+          "text": "Book store & tea",
+          "scores": { "focus_flame": 1, "plan_flare": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "What bothers you most?",
+      "type": "single_choice",
+      "adaptive_conditions": {
+        "show_if": {
+          "question_path_excludes": ["q3"]
+        }
+      },
+      "options": [
+        {
+          "id": "q6_a",
+          "text": "Ghosting",
+          "scores": { "focus_flame": 2, "steady_anchor": 1 }
+        },
+        {
+          "id": "q6_b",
+          "text": "Rushing too fast",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q6_c",
+          "text": "Flakiness",
+          "scores": { "steady_anchor": 2 }
+        },
+        {
+          "id": "q6_d",
+          "text": "Lack of creativity",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q6_e",
+          "text": "Not matching energy",
+          "scores": { "spark_connector": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "How soon would you date exclusively?",
+      "type": "single_choice",
+      "options": [
+        {
+          "id": "q7_a",
+          "text": "Right away if it feels right",
+          "scores": { "steady_anchor": 2 }
+        },
+        {
+          "id": "q7_b",
+          "text": "A few weeks in",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q7_c",
+          "text": "If the vibe is right",
+          "scores": { "focus_flame": 1, "easy_breezy": 1 }
+        },
+        {
+          "id": "q7_d",
+          "text": "Not unless it happens naturally",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q7_e",
+          "text": "Rarely my goal",
+          "scores": { "spark_connector": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "What's dating *for* right now?",
+      "type": "single_choice",
+      "adaptive_conditions": {
+        "show_if": {
+          "high_scores": ["spark_connector", "thrill_chaser", "easy_breezy"]
+        }
+      },
+      "options": [
+        {
+          "id": "q8_a",
+          "text": "To explore + meet new energy",
+          "scores": { "spark_connector": 2 }
+        },
+        {
+          "id": "q8_b",
+          "text": "To have fun & try new things",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q8_c",
+          "text": "To maybe meet someone meaningful",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q8_d",
+          "text": "To find a partner",
+          "scores": { "focus_flame": 1, "steady_anchor": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "Pick a quote that resonates:",
+      "type": "single_choice",
+      "adaptive_conditions": {
+        "show_if": {
+          "question_count_less_than": 9
+        }
+      },
+      "options": [
+        {
+          "id": "q9_a",
+          "text": "\"Consistency is sexy.\"",
+          "scores": { "steady_anchor": 2 }
+        },
+        {
+          "id": "q9_b",
+          "text": "\"Dating should be fun first.\"",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q9_c",
+          "text": "\"Go with the flow.\"",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q9_d",
+          "text": "\"Let's get clear.\"",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q9_e",
+          "text": "\"Options are power.\"",
+          "scores": { "spark_connector": 2 }
+        },
+        {
+          "id": "q9_f",
+          "text": "\"Plan the work, work the plan.\"",
+          "scores": { "plan_flare": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "Which emoji describes your vibe?",
+      "type": "single_choice",
+      "is_final": true,
+      "options": [
+        {
+          "id": "q10_a",
+          "text": "🔥",
+          "scores": { "spark_connector": 2 }
+        },
+        {
+          "id": "q10_b",
+          "text": "🌊",
+          "scores": { "easy_breezy": 2 }
+        },
+        {
+          "id": "q10_c",
+          "text": "🎯",
+          "scores": { "focus_flame": 2 }
+        },
+        {
+          "id": "q10_d",
+          "text": "🎢",
+          "scores": { "thrill_chaser": 2 }
+        },
+        {
+          "id": "q10_e",
+          "text": "💬",
+          "scores": { "focus_flame": 1, "plan_flare": 1 }
+        },
+        {
+          "id": "q10_f",
+          "text": "🧱",
+          "scores": { "steady_anchor": 2 }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "weighted_sum",
+    "near_miss_threshold": 3,
+    "confidence_calculation": {
+      "min_score_difference": 5,
+      "base_confidence": 0.6,
+      "max_confidence": 0.95
+    }
+  }
+}

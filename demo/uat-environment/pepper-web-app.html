@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Dating App - Cleaned UI</title>
+    <style>
+        :root {
+            /* Simplified Color System */
+            --pepper-primary: #FF6B6B;
+            --pepper-secondary: #4ECDC4;
+            --pepper-accent: #FFE66D;
+            --pepper-dark: #2A2A2A;
+            --pepper-light: #F7F7F7;
+            
+            /* UI Colors */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --text-primary: #2A2A2A;
+            --text-secondary: #666666;
+            --border-color: #E0E0E0;
+            
+            /* Transitions */
+            --transition-fast: 200ms ease;
+            --transition-medium: 300ms ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #E5E5E5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Phone Container */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        /* App Header */
+        .app-header {
+            height: 60px;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .app-title {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mode-indicator {
+            font-size: 12px;
+            padding: 4px 12px;
+            background: var(--pepper-light);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            margin-left: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        
+        .mode-indicator:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .mode-indicator.couple {
+            background: var(--pepper-primary);
+            color: white;
+        }
+        
+        .mode-indicator::after {
+            content: 'Tap to switch';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 8px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+        
+        .mode-indicator:hover::after {
+            opacity: 1;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .pepper-count {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .profile-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--pepper-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-fast);
+        }
+        
+        .profile-btn:hover {
+            border-color: var(--pepper-primary);
+        }
+        
+        /* Main Content Area */
+        .content-area {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: none;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            height: 70px;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+        
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+        }
+        
+        .nav-item.active {
+            color: var(--pepper-primary);
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        /* Mode Toggle Modal */
+        .mode-toggle-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .mode-toggle-modal.active {
+            display: flex;
+        }
+        
+        .mode-toggle-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+        }
+        
+        .mode-toggle-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        
+        .mode-toggle-description {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+        
+        .mode-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .mode-option {
+            flex: 1;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .mode-option.active {
+            border-color: var(--pepper-primary);
+            background: var(--pepper-light);
+        }
+        
+        .mode-option-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        
+        .mode-option-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .mode-confirm-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--pepper-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .mode-confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Discovery Screen */
+        .discovery-screen {
+            padding: 20px;
+        }
+        
+        .profile-card {
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 70%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .profile-info {
+            padding: 20px;
+            height: 30%;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .profile-bio {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .action-btn.reject {
+            background: var(--pepper-light);
+            color: var(--pepper-dark);
+        }
+        
+        .action-btn.like {
+            background: var(--pepper-primary);
+            color: white;
+        }
+        
+        .action-btn.spice {
+            background: var(--pepper-accent);
+            color: var(--pepper-dark);
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Couple Dashboard */
+        .couple-dashboard {
+            padding: 20px;
+        }
+        
+        .couple-header {
+            background: linear-gradient(135deg, var(--pepper-primary), var(--pepper-secondary));
+            color: white;
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .couple-names {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .couple-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 16px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .quick-action {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .quick-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .quick-action-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        
+        .quick-action-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Simplified Feature List */
+        .feature-section {
+            margin-bottom: 20px;
+        }
+        
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .feature-more {
+            color: var(--pepper-primary);
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .feature-item:hover {
+            background: var(--pepper-light);
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+        }
+        
+        .feature-info {
+            flex: 1;
+        }
+        
+        .feature-name {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Alerts */
+        .alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            min-width: 250px;
+            display: none;
+            z-index: 2000;
+        }
+        
+        .alert.active {
+            display: block;
+        }
+        
+        .alert-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .alert-message {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span>9:41 AM</span>
+                <span>🔋 92%</span>
+            </div>
+            
+            <!-- App Header -->
+            <div class="app-header">
+                <div class="app-title">
+                    🌶️ Pepper
+                    <span class="mode-indicator" id="modeIndicator" onclick="showModeToggle()">Single</span>
+                </div>
+                <div class="header-actions">
+                    <div class="pepper-count" onclick="showPepperInfo()">
+                        <span>🌶️</span>
+                        <span id="pepperCount">25</span>
+                    </div>
+                    <div class="profile-btn" onclick="navigateTo('profile')">
+                        <span>👤</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Discovery Screen (Single Mode) -->
+                <div class="screen discovery-screen active" id="discoveryScreen">
+                    <div class="profile-card">
+                        <div class="profile-image" style="background-image: url('https://picsum.photos/400/600?random=1')"></div>
+                        <div class="profile-info">
+                            <div class="profile-name">Sarah, 28</div>
+                            <div class="profile-bio">Love hiking, coffee, and good conversations. Looking for something real.</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn reject" onclick="rejectProfile()">❌</button>
+                        <button class="action-btn like" onclick="likeProfile()">❤️</button>
+                        <button class="action-btn spice" onclick="spiceMessage()">🌶️</button>
+                    </div>
+                </div>
+                
+                <!-- Matches Screen -->
+                <div class="screen matches-screen" id="matchesScreen">
+                    <div style="padding: 20px; text-align: center; color: var(--text-secondary);">
+                        <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+                        <p>Your matches will appear here</p>
+                    </div>
+                </div>
+                
+                <!-- Couple Dashboard -->
+                <div class="screen couple-dashboard" id="coupleDashboard">
+                    <div class="couple-header">
+                        <div class="couple-names">You & Partner</div>
+                        <div class="couple-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">14</div>
+                                <div class="stat-label">Day Streak</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">🌶️🌶️</div>
+                                <div class="stat-label">Heat Level</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Chemistry</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <div class="quick-action" onclick="navigateTo('pepper')">
+                            <div class="quick-action-icon">🗺️</div>
+                            <div class="quick-action-label">View Quests</div>
+                        </div>
+                        <div class="quick-action" onclick="navigateTo('matches')">
+                            <div class="quick-action-icon">📍</div>
+                            <div class="quick-action-label">Date Ideas</div>
+                        </div>
+                        <div class="quick-action" onclick="playGame()">
+                            <div class="quick-action-icon">🎮</div>
+                            <div class="quick-action-label">Play Game</div>
+                        </div>
+                        <div class="quick-action" onclick="viewRewards()">
+                            <div class="quick-action-icon">🎁</div>
+                            <div class="quick-action-label">Rewards</div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-section">
+                        <div class="feature-header">
+                            <div class="feature-title">Active Quests</div>
+                            <div class="feature-more" onclick="viewAllQuests()">See all</div>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item" onclick="viewQuest('sunset')">
+                                <div class="feature-icon">🌅</div>
+                                <div class="feature-info">
+                                    <div class="feature-name">Sunset Seekers</div>
+                                    <div class="feature-desc">Watch the sunset together • 50 XP</div>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="viewQuest('dinner')">
+                                <div class="feature-icon">🍽️</div>
+                                <div class="feature-info">
+                                    <div class="feature-name">Dinner Date</div>
+                                    <div class="feature-desc">Try a new restaurant • 80 XP</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-section">
+                        <div class="feature-header">
+                            <div class="feature-title">Competitions</div>
+                            <div class="feature-more" onclick="viewAllCompetitions()">See all</div>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item" onclick="viewCompetition('sprint')">
+                                <div class="feature-icon">🏆</div>
+                                <div class="feature-info">
+                                    <div class="feature-name">Weekly Sprint</div>
+                                    <div class="feature-desc">Rank #5 • 4 days left</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interests Screen (Single Mode) -->
+                <div class="screen interests-screen" id="interestsScreen">
+                    <div style="padding: 20px;">
+                        <h2 style="margin-bottom: 20px;">Your Interests ✨</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 24px;">People you follow and connect with</p>
+                        
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">Following</div>
+                                <div class="feature-more" onclick="filterInterests()">Filter</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="viewProfile('sarah28')">
+                                    <div class="feature-icon" style="width: 40px; height: 40px; background: #FFE5E5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">S</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Sarah, 28</div>
+                                        <div class="feature-desc">Matched 2 days ago • Active today</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="viewProfile('alex25')">
+                                    <div class="feature-icon" style="width: 40px; height: 40px; background: #E5F0FF; border-radius: 50%; display: flex; align-items: center; justify-content: center;">A</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Alex, 25</div>
+                                        <div class="feature-desc">Following • Last seen 1 hour ago</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="viewProfile('jamie30')">
+                                    <div class="feature-icon" style="width: 40px; height: 40px; background: #E5FFE5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">J</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Jamie, 30</div>
+                                        <div class="feature-desc">New match! • Online now</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">Suggested Interests</div>
+                                <div class="feature-more" onclick="discoverMore()">Discover</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="viewSuggested('taylor26')">
+                                    <div class="feature-icon" style="width: 40px; height: 40px; background: #FFF5E5; border-radius: 50%; display: flex; align-items: center; justify-content: center;">T</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Taylor, 26</div>
+                                        <div class="feature-desc">Similar interests • 2 miles away</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dates Screen (Couple Mode) -->
+                <div class="screen dates-screen" id="datesScreen">
+                    <div style="padding: 20px;">
+                        <h2 style="margin-bottom: 20px;">Date Ideas Near You 📍</h2>
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">Tonight</div>
+                                <div class="feature-more" onclick="showAllDates('tonight')">See all</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="viewDateIdea('sunset-beach')">
+                                    <div class="feature-icon">🌅</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Sunset at Ocean Beach</div>
+                                        <div class="feature-desc">Perfect weather • 20 min away • Free</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="viewDateIdea('italian-dinner')">
+                                    <div class="feature-icon">🍝</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Luigi's Italian Bistro</div>
+                                        <div class="feature-desc">4.8★ • $$$ • Reservation available</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">This Weekend</div>
+                                <div class="feature-more" onclick="showAllDates('weekend')">See all</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="viewDateIdea('farmers-market')">
+                                    <div class="feature-icon">🥕</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Ferry Plaza Farmers Market</div>
+                                        <div class="feature-desc">Saturday 8am-2pm • Local vendors</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="viewDateIdea('wine-tasting')">
+                                    <div class="feature-icon">🍷</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Napa Valley Wine Tour</div>
+                                        <div class="feature-desc">All day • $120/couple • Transport included</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quests Screen (Couple Mode) -->
+                <div class="screen quests-screen" id="questsScreen">
+                    <div style="padding: 20px;">
+                        <h2 style="margin-bottom: 20px;">Quests 🗺️</h2>
+                        
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">Active Quests</div>
+                                <div class="feature-more" onclick="viewQuestHistory()">History</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="viewActiveQuest('photo-journey')">
+                                    <div class="feature-icon">📸</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Photo Journey</div>
+                                        <div class="feature-desc">3/5 photos taken • Expires in 2 days</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="viewActiveQuest('fitness-challenge')">
+                                    <div class="feature-icon">💪</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">7-Day Fitness Challenge</div>
+                                        <div class="feature-desc">Day 4 of 7 • 80% complete</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-section">
+                            <div class="feature-header">
+                                <div class="feature-title">Available Quests</div>
+                                <div class="feature-more" onclick="filterQuests()">Filter</div>
+                            </div>
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="startNewQuest('cooking-class')">
+                                    <div class="feature-icon">👨‍🍳</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Master Chef Challenge</div>
+                                        <div class="feature-desc">Cook 3 new recipes • 150 XP • Medium</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="startNewQuest('city-explorer')">
+                                    <div class="feature-icon">🏙️</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">City Explorer</div>
+                                        <div class="feature-desc">Visit 5 landmarks • 200 XP • Easy</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="startNewQuest('romantic-week')">
+                                    <div class="feature-icon">💕</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Romantic Week</div>
+                                        <div class="feature-desc">Daily surprises • 300 XP • Hard</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Screen -->
+                <div class="screen profile-screen" id="profileScreen">
+                    <div style="padding: 20px;">
+                        <h2 style="margin-bottom: 20px;">Your Profile</h2>
+                        <div class="feature-section">
+                            <div class="feature-list">
+                                <div class="feature-item" onclick="editProfile()">
+                                    <div class="feature-icon">✏️</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Edit Profile</div>
+                                        <div class="feature-desc">Update your info and photos</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="showSettings()">
+                                    <div class="feature-icon">⚙️</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Settings</div>
+                                        <div class="feature-desc">Privacy and preferences</div>
+                                    </div>
+                                </div>
+                                <div class="feature-item" onclick="showHelp()">
+                                    <div class="feature-icon">❓</div>
+                                    <div class="feature-info">
+                                        <div class="feature-name">Help & Support</div>
+                                        <div class="feature-desc">Get help with the app</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item active" id="navDiscovery" onclick="navigateTo('discovery')">
+                    <div class="nav-icon">🧭</div>
+                    <div class="nav-label">Discover</div>
+                </div>
+                <div class="nav-item" id="navMatches" onclick="navigateTo('matches')">
+                    <div class="nav-icon">💬</div>
+                    <div class="nav-label">Matches</div>
+                </div>
+                <div class="nav-item" id="navInterests" onclick="navigateTo('interests')">
+                    <div class="nav-icon">✨</div>
+                    <div class="nav-label">Interests</div>
+                </div>
+                <div class="nav-item" id="navProfile" onclick="navigateTo('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-label">Profile</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mode Toggle Modal -->
+    <div class="mode-toggle-modal" id="modeToggleModal">
+        <div class="mode-toggle-content">
+            <div class="mode-toggle-title">Relationship Status</div>
+            <div class="mode-toggle-description">
+                Choose your current relationship mode. You can change this anytime.
+            </div>
+            <div class="mode-options">
+                <div class="mode-option active" id="singleMode" onclick="selectMode('single')">
+                    <div class="mode-option-icon">🔍</div>
+                    <div class="mode-option-label">Single</div>
+                </div>
+                <div class="mode-option" id="coupleMode" onclick="selectMode('couple')">
+                    <div class="mode-option-icon">💑</div>
+                    <div class="mode-option-label">Couple</div>
+                </div>
+            </div>
+            <button class="mode-confirm-btn" onclick="confirmModeChange()">Confirm</button>
+        </div>
+    </div>
+    
+    <!-- Alert -->
+    <div class="alert" id="alert">
+        <div class="alert-icon">✨</div>
+        <div class="alert-message" id="alertMessage">Success!</div>
+    </div>
+    
+    <script>
+        // State Management
+        let currentMode = 'single';
+        let currentScreen = 'discovery';
+        let pepperBalance = 25;
+        let selectedMode = 'single';
+        
+        // Navigation
+        function navigateTo(screen) {
+            // Update active screen
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            
+            // Handle mode-specific navigation
+            if (currentMode === 'couple') {
+                if (screen === 'discovery') {
+                    document.getElementById('coupleDashboard').classList.add('active');
+                    currentScreen = 'couple';
+                } else if (screen === 'matches') {
+                    document.getElementById('datesScreen').classList.add('active');
+                    currentScreen = 'dates';
+                } else if (screen === 'interests') {
+                    document.getElementById('questsScreen').classList.add('active');
+                    currentScreen = 'quests';
+                } else {
+                    document.getElementById(screen + 'Screen').classList.add('active');
+                    currentScreen = screen;
+                }
+            } else {
+                // Single mode navigation
+                document.getElementById(screen + 'Screen').classList.add('active');
+                currentScreen = screen;
+            }
+            
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('nav' + screen.charAt(0).toUpperCase() + screen.slice(1)).classList.add('active');
+        }
+        
+        // Mode Toggle
+        function showModeToggle() {
+            document.getElementById('modeToggleModal').classList.add('active');
+            selectedMode = currentMode;
+            updateModeSelection();
+        }
+        
+        function selectMode(mode) {
+            selectedMode = mode;
+            updateModeSelection();
+        }
+        
+        function updateModeSelection() {
+            document.getElementById('singleMode').classList.toggle('active', selectedMode === 'single');
+            document.getElementById('coupleMode').classList.toggle('active', selectedMode === 'couple');
+        }
+        
+        function confirmModeChange() {
+            if (selectedMode === 'couple' && currentMode === 'single') {
+                // Show couple activation flow
+                showAlert('💑 Link your partner\'s account to activate Couple Mode!');
+                setTimeout(() => {
+                    activateCoupleMode();
+                }, 2000);
+            } else if (selectedMode === 'single' && currentMode === 'couple') {
+                // Confirm deactivation
+                if (confirm('Are you sure you want to deactivate Couple Mode?')) {
+                    deactivateCoupleMode();
+                }
+            }
+            document.getElementById('modeToggleModal').classList.remove('active');
+        }
+        
+        function activateCoupleMode() {
+            currentMode = 'couple';
+            document.getElementById('modeIndicator').textContent = 'Couple';
+            document.getElementById('modeIndicator').classList.add('couple');
+            
+            // Update navigation for couple mode
+            document.getElementById('navDiscovery').innerHTML = '<div class="nav-icon">💑</div><div class="nav-label">Dashboard</div>';
+            document.getElementById('navMatches').innerHTML = '<div class="nav-icon">📍</div><div class="nav-label">Dates</div>';
+            document.getElementById('navInterests').innerHTML = '<div class="nav-icon">🗺️</div><div class="nav-label">Quests</div>';
+            
+            pepperBalance += 5; // Couple activation bonus
+            updatePepperCount();
+            navigateTo('discovery');
+            showAlert('🎉 Couple Mode activated! +5 Peppers bonus!');
+        }
+        
+        function deactivateCoupleMode() {
+            currentMode = 'single';
+            document.getElementById('modeIndicator').textContent = 'Single';
+            document.getElementById('modeIndicator').classList.remove('couple');
+            
+            // Restore navigation for single mode
+            document.getElementById('navDiscovery').innerHTML = '<div class="nav-icon">🧭</div><div class="nav-label">Discover</div>';
+            document.getElementById('navMatches').innerHTML = '<div class="nav-icon">💬</div><div class="nav-label">Matches</div>';
+            document.getElementById('navInterests').innerHTML = '<div class="nav-icon">✨</div><div class="nav-label">Interests</div>';
+            
+            navigateTo('discovery');
+            showAlert('👤 Switched back to Single Mode');
+        }
+        
+        // Pepper Management
+        function updatePepperCount() {
+            document.getElementById('pepperCount').textContent = pepperBalance;
+        }
+        
+        function showPepperInfo() {
+            navigateTo('pepper');
+        }
+        
+        // Discovery Actions
+        function rejectProfile() {
+            showAlert('👎 Passed');
+            loadNextProfile();
+        }
+        
+        function likeProfile() {
+            showAlert('❤️ Liked! They\'ll be notified.');
+            loadNextProfile();
+        }
+        
+        function spiceMessage() {
+            if (pepperBalance >= 3) {
+                pepperBalance -= 3;
+                updatePepperCount();
+                showAlert('🌶️ Spice message sent! -3 Peppers');
+                loadNextProfile();
+            } else {
+                showAlert('❌ Not enough Peppers!');
+            }
+        }
+        
+        function loadNextProfile() {
+            // Simulate loading next profile
+            const profileImage = document.querySelector('.profile-image');
+            profileImage.style.opacity = '0';
+            setTimeout(() => {
+                profileImage.style.backgroundImage = `url('https://picsum.photos/400/600?random=${Math.random()}')`;
+                profileImage.style.opacity = '1';
+            }, 300);
+        }
+        
+        // Couple Mode Actions
+        
+        function playGame() {
+            showAlert('🎮 Games coming soon!');
+        }
+        
+        function viewRewards() {
+            showAlert('🎁 You have 200 couple points to redeem!');
+        }
+        
+        // Utility Functions
+        function showAlert(message) {
+            const alert = document.getElementById('alert');
+            const alertMessage = document.getElementById('alertMessage');
+            alertMessage.textContent = message;
+            alert.classList.add('active');
+            setTimeout(() => {
+                alert.classList.remove('active');
+            }, 2000);
+        }
+        
+        // Placeholder functions
+        function viewQuest(id) { showAlert('Quest details loading...'); }
+        function viewAllQuests() { showAlert('All quests loading...'); }
+        function viewCompetition(id) { showAlert('Competition details loading...'); }
+        function viewAllCompetitions() { showAlert('All competitions loading...'); }
+        function editProfile() { showAlert('Edit profile coming soon...'); }
+        function showSettings() { showAlert('Settings coming soon...'); }
+        function showHelp() { showAlert('Help center coming soon...'); }
+        
+        // Date Ideas functions
+        function viewDateIdea(id) { 
+            showAlert('📍 Opening date details...'); 
+        }
+        function showAllDates(timeframe) { 
+            showAlert(`📅 Loading ${timeframe} date ideas...`); 
+        }
+        
+        // Quest functions
+        function viewActiveQuest(id) { 
+            showAlert('📋 Loading quest progress...'); 
+        }
+        function viewQuestHistory() { 
+            showAlert('📜 Loading quest history...'); 
+        }
+        function filterQuests() { 
+            showAlert('🔍 Opening quest filters...'); 
+        }
+        function startNewQuest(id) { 
+            showAlert('🎯 Starting new quest...'); 
+        }
+        
+        // Interests functions
+        function viewProfile(id) {
+            showAlert('👤 Loading profile...');
+        }
+        
+        function viewSuggested(id) {
+            showAlert('✨ Loading suggested profile...');
+        }
+        
+        function filterInterests() {
+            showAlert('🔍 Opening filter options...');
+        }
+        
+        function discoverMore() {
+            navigateTo('discovery');
+        }
+        
+        // Initialize
+        updatePepperCount();
+    </script>
+</body>
+</html>

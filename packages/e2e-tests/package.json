@@ -1,0 +1,23 @@
+{
+  "name": "@pepper/e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:mobile": "playwright test --grep mobile",
+    "test:onboarding": "playwright test --grep onboarding",
+    "test:pepper-economy": "playwright test --grep pepper",
+    "test:messaging": "playwright test --grep messaging",
+    "test:discovery": "playwright test --grep discovery",
+    "codegen": "playwright codegen",
+    "report": "playwright show-report",
+    "install": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0"
+  }
+}

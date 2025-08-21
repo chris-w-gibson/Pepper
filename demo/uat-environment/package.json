@@ -1,0 +1,19 @@
+{
+  "name": "uat-environment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "couple-mode-logic.js",
+  "type": "module",
+  "scripts": {
+    "test": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/ui": "^3.2.4",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.4"
+  }
+}

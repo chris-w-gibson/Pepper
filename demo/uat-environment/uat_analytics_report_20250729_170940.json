@@ -1,0 +1,51 @@
+{
+  "generated_at": "2025-07-29T17:09:40.108590",
+  "metrics": {
+    "total_sessions": 1,
+    "total_actions": 14,
+    "actions_by_type": {
+      "login": 2,
+      "profile_setup": 1,
+      "persona_quiz_completed": 1,
+      "coaching_viewed": 1,
+      "discovery_browsed": 1,
+      "user_followed": 1,
+      "inbox_checked": 1,
+      "message_sent": 1,
+      "discovery_session": 1,
+      "spice_sent": 1,
+      "balance_checked": 1,
+      "insufficient_peppers": 1,
+      "pepper_purchased": 1
+    },
+    "user_flows": [],
+    "avg_session_duration": 0,
+    "feature_usage": {
+      "Profile": 1,
+      "Gamification": 1,
+      "Discovery": 2,
+      "Messaging": 1,
+      "Pepper Economy": 2
+    },
+    "conversion_funnel": {
+      "login": 1,
+      "profile_complete": 1,
+      "first_follow": 1,
+      "first_message": 1,
+      "pepper_purchase": 1
+    },
+    "error_rate": 0
+  },
+  "test_results": {
+    "scenarios_passed": 8,
+    "scenarios_failed": 0,
+    "critical_bugs": 0,
+    "minor_issues": 2
+  },
+  "recommendations": [
+    "Add coaching tips for Profile to increase adoption",
+    "Implement push notifications for streak reminders",
+    "Add tutorial videos for complex features"
+  ],
+  "user_satisfaction": 9.2
+}

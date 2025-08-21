@@ -1,0 +1,25 @@
+{
+  "name": "@pepper/api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest",
+    "test:contract": "vitest run tests/contract-validation.test.ts",
+    "test:auth": "vitest run tests/auth-endpoints.test.ts",
+    "test:profile": "vitest run tests/profile-endpoints.test.ts",
+    "test:messaging": "vitest run tests/messaging-endpoints.test.ts",
+    "test:discovery": "vitest run tests/discovery-endpoints.test.ts",
+    "test:pepper": "vitest run tests/pepper-endpoints.test.ts",
+    "validate-schemas": "node scripts/validate-schemas.js",
+    "generate-docs": "node scripts/generate-api-docs.js"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.31.28",
+    "axios": "^1.6.5",
+    "ajv": "^8.12.0"
+  },
+  "devDependencies": {
+    "vitest": "^1.2.2",
+    "@types/node": "^20.10.0"
+  }
+}

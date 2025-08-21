@@ -1,0 +1,213 @@
+{
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What's your ideal Friday night?",
+      "options": [
+        {
+          "id": "q1_a",
+          "text": "Trying a new restaurant or bar with someone special",
+          "weights": { "Active": 3, "Fun": 2 }
+        },
+        {
+          "id": "q1_b",
+          "text": "Deep conversation over coffee or wine at home",
+          "weights": { "Sincere": 3, "Chill": 1 }
+        },
+        {
+          "id": "q1_c",
+          "text": "Live music, dancing, or a party",
+          "weights": { "Fun": 3, "Active": 1 }
+        },
+        {
+          "id": "q1_d",
+          "text": "Netflix and genuinely chill",
+          "weights": { "Chill": 3, "Sincere": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "How do you prefer to communicate when getting to know someone?",
+      "options": [
+        {
+          "id": "q2_a",
+          "text": "Frequent texts throughout the day",
+          "weights": { "Active": 3, "Fun": 1 }
+        },
+        {
+          "id": "q2_b",
+          "text": "Long, meaningful conversations",
+          "weights": { "Sincere": 3, "Chill": 1 }
+        },
+        {
+          "id": "q2_c",
+          "text": "Voice notes and video calls",
+          "weights": { "Fun": 2, "Active": 2 }
+        },
+        {
+          "id": "q2_d",
+          "text": "Quality over quantity - when it feels right",
+          "weights": { "Chill": 3, "Sincere": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "What matters most in a potential match?",
+      "options": [
+        {
+          "id": "q3_a",
+          "text": "Someone who can keep up with my lifestyle",
+          "weights": { "Active": 3 }
+        },
+        {
+          "id": "q3_b",
+          "text": "Emotional depth and authenticity",
+          "weights": { "Sincere": 3 }
+        },
+        {
+          "id": "q3_c",
+          "text": "Great sense of humor and spontaneity",
+          "weights": { "Fun": 3 }
+        },
+        {
+          "id": "q3_d",
+          "text": "Easy-going nature and compatibility",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "How quickly do you like to meet in person?",
+      "options": [
+        {
+          "id": "q4_a",
+          "text": "ASAP - let's see if there's chemistry",
+          "weights": { "Active": 3, "Fun": 1 }
+        },
+        {
+          "id": "q4_b",
+          "text": "After we've built a genuine connection",
+          "weights": { "Sincere": 3 }
+        },
+        {
+          "id": "q4_c",
+          "text": "When it feels fun and exciting",
+          "weights": { "Fun": 3, "Active": 1 }
+        },
+        {
+          "id": "q4_d",
+          "text": "No rush - when we're both comfortable",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "Your dating energy is best described as:",
+      "options": [
+        {
+          "id": "q5_a",
+          "text": "High energy - I'm actively putting myself out there",
+          "weights": { "Active": 3 }
+        },
+        {
+          "id": "q5_b",
+          "text": "Intentional - Quality connections over quantity",
+          "weights": { "Sincere": 3 }
+        },
+        {
+          "id": "q5_c",
+          "text": "Playful - Dating should be enjoyable",
+          "weights": { "Fun": 3 }
+        },
+        {
+          "id": "q5_d",
+          "text": "Relaxed - Going with the flow",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "What's your biggest dating pet peeve?",
+      "options": [
+        {
+          "id": "q6_a",
+          "text": "People who are passive or indecisive",
+          "weights": { "Active": 3 }
+        },
+        {
+          "id": "q6_b",
+          "text": "Superficial conversations and ghosting",
+          "weights": { "Sincere": 3 }
+        },
+        {
+          "id": "q6_c",
+          "text": "Taking things too seriously too fast",
+          "weights": { "Fun": 3, "Chill": 1 }
+        },
+        {
+          "id": "q6_d",
+          "text": "Pressure to move at someone else's pace",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "Your ideal first date involves:",
+      "options": [
+        {
+          "id": "q7_a",
+          "text": "An activity - mini golf, hiking, or exploring",
+          "weights": { "Active": 3, "Fun": 1 }
+        },
+        {
+          "id": "q7_b",
+          "text": "Good conversation in a quiet setting",
+          "weights": { "Sincere": 3, "Chill": 1 }
+        },
+        {
+          "id": "q7_c",
+          "text": "Something unique and memorable",
+          "weights": { "Fun": 3, "Active": 1 }
+        },
+        {
+          "id": "q7_d",
+          "text": "Low-key coffee or drinks to see if we vibe",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "How do you handle dating multiple people?",
+      "options": [
+        {
+          "id": "q8_a",
+          "text": "I date actively until I find the right connection",
+          "weights": { "Active": 3 }
+        },
+        {
+          "id": "q8_b",
+          "text": "I prefer to focus on one person at a time",
+          "weights": { "Sincere": 3 }
+        },
+        {
+          "id": "q8_c",
+          "text": "Keep it light and fun with multiple connections",
+          "weights": { "Fun": 3 }
+        },
+        {
+          "id": "q8_d",
+          "text": "Whatever happens naturally",
+          "weights": { "Chill": 3 }
+        }
+      ]
+    }
+  ]
+}

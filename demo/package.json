@@ -1,0 +1,19 @@
+{
+  "name": "pepper-demo",
+  "version": "1.0.0",
+  "description": "Pepper Dating App Terminal Demo",
+  "main": "app-simulation.js",
+  "scripts": {
+    "start": "node app-simulation.js",
+    "demo": "node app-simulation.js"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "figlet": "^1.6.0",
+    "inquirer": "^8.2.5",
+    "ora": "^5.4.1",
+    "boxen": "^5.1.2",
+    "cli-table3": "^0.6.3",
+    "gradient-string": "^2.0.2"
+  }
+}
